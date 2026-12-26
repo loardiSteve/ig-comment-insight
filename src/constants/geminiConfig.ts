@@ -1,6 +1,7 @@
-export const GEMINI_MODEL_ID = 'gemini-2.5-flash';
-export const GEMINI_MODEL_LABEL = 'Gemini 2.5 Flash';
-export const GEMINI_API_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
+export const GEMINI_MODEL_ID = "gemini-3.5-flash-lite";
+export const GEMINI_MODEL_LABEL = "Gemini 3.5 Flash Lite";
+export const GEMINI_API_BASE_URL =
+  "https://generativelanguage.googleapis.com/v1beta/models";
 
 export const MAX_ANALYZED_COMMENTS = 100;
 export const REQUEST_TIMEOUT_MS = 60_000;
@@ -20,50 +21,54 @@ Aturan wajib:
 5. Kembalikan HANYA JSON valid sesuai skema yang diminta tanpa teks tambahan.`;
 
 export const ANALYSIS_RESPONSE_SCHEMA = {
-  type: 'OBJECT',
+  type: "OBJECT",
   properties: {
     summary: {
-      type: 'STRING',
-      description: 'Ringkasan 1-2 kalimat tentang sentimen dan respons utama penonton.',
+      type: "STRING",
+      description:
+        "Ringkasan 1-2 kalimat tentang sentimen dan respons utama penonton.",
     },
     questions: {
-      type: 'ARRAY',
-      items: { type: 'STRING' },
-      description: 'Daftar pertanyaan utama dari penonton (3-6 poin paling menonjol).',
+      type: "ARRAY",
+      items: { type: "STRING" },
+      description:
+        "Daftar pertanyaan utama dari penonton (3-6 poin paling menonjol).",
     },
     painPoints: {
-      type: 'ARRAY',
-      items: { type: 'STRING' },
-      description: 'Daftar keluhan, kebingungan, atau masalah yang dialami penonton (3-6 poin).',
+      type: "ARRAY",
+      items: { type: "STRING" },
+      description:
+        "Daftar keluhan, kebingungan, atau masalah yang dialami penonton (3-6 poin).",
     },
     requests: {
-      type: 'ARRAY',
-      items: { type: 'STRING' },
+      type: "ARRAY",
+      items: { type: "STRING" },
       description:
-        'Daftar permintaan topik, tutorial, atau pembahasan selanjutnya dari penonton (3-6 poin).',
+        "Daftar permintaan topik, tutorial, atau pembahasan selanjutnya dari penonton (3-6 poin).",
     },
     contentIdeas: {
-      type: 'ARRAY',
+      type: "ARRAY",
       items: {
-        type: 'OBJECT',
+        type: "OBJECT",
         properties: {
           title: {
-            type: 'STRING',
-            description: 'Judul konten menarik (maksimal 8 kata).',
+            type: "STRING",
+            description: "Judul konten menarik (maksimal 8 kata).",
           },
           hook: {
-            type: 'STRING',
-            description: 'Kalimat pembuka 3 detik pertama.',
+            type: "STRING",
+            description: "Kalimat pembuka 3 detik pertama.",
           },
           reason: {
-            type: 'STRING',
-            description: 'Alasan singkat kenapa ide ini relevan dengan komentar.',
+            type: "STRING",
+            description:
+              "Alasan singkat kenapa ide ini relevan dengan komentar.",
           },
         },
-        required: ['title', 'hook', 'reason'],
+        required: ["title", "hook", "reason"],
       },
-      description: 'Tepat 5 ide konten baru berdasarkan komentar penonton.',
+      description: "Tepat 5 ide konten baru berdasarkan komentar penonton.",
     },
   },
-  required: ['summary', 'questions', 'painPoints', 'requests', 'contentIdeas'],
+  required: ["summary", "questions", "painPoints", "requests", "contentIdeas"],
 } as const;
